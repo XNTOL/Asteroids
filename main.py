@@ -26,6 +26,7 @@ def main():
     Shot.containers = (shots, updatable, drawable)
     player = Player(x = SCREEN_WIDTH / 2, y = SCREEN_HEIGHT / 2)
     dt = 0.0
+
     while True:
         log_state()
         for event in pygame.event.get():
@@ -34,11 +35,20 @@ def main():
         dt = clock.tick(60)/1000
         screen.fill(color="black")
         updatable.update(dt) #update step
+
         for asteroid in asteroids:
             if player.collides_with(asteroid):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+
+        for asteroid in asteroids:
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.split()
+
         for sprite in drawable:
            sprite.draw(screen) # render line
         pygame.display.flip()

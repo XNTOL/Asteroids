@@ -48,7 +48,7 @@ class Player(CircleShape):
 
     def shoot(self):
         if self.shoot_timer > 0:
-            pass
+            return
         else:
             self.shoot_timer = PLAYER_SHOOT_COOLDOWN_SECONDS
         shot = Shot(self.position, self.position)
